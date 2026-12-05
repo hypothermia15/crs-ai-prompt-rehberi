@@ -1,3 +1,6 @@
+> [!TIP]
+> **Canlı Uygulama (GitHub Pages):** [**Rehberi Doğrudan Aç →**](https://hypothermia15.github.io/crs-ai-prompt-rehberi/) · **Tüm 27 Rehber:** [GitHub Ana Sayfa](https://github.com/hypothermia15#rehberler) *(12 Aralık 2026 itibarıyla [miracbarisusta.com](https://miracbarisusta.com/rehberler/)'da da yayında)*
+
 # Çocuk ve Ergen Psikiyatrisi için Yapay Zekâ Prompt Rehberi
 
 Akademisyenler ve klinisyenler için **149 yapılandırılmış XML prompt** (146 kitap promptu + 3 geliştirilmiş sürüm modülü), **25 tematik bölüm (A–Z)**, kilitli güvenlik çıpaları, yerel KVKK kontrolü, insan-döngüde (HITL) doğrulama akışı ve DSM-5-TR / ICD-11 karşılaştırma araçlarını içeren etkileşimli kütüphane ve açık veri kataloğu.
