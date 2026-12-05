@@ -1,0 +1,1043 @@
+{
+  "sorumluluk_katmanlari": [
+    {
+      "katman": "I",
+      "duzey": "Genel hukuki / klinik çerçeve",
+      "icerik": "Yapay zekâ çıktıları nihai klinik kararın, tanının, tedavi ya da doz seçiminin ve acil risk değerlendirmesinin yerine geçemez. Nihai sorumluluk her zaman hekimdedir."
+    },
+    {
+      "katman": "II",
+      "duzey": "Bölüm düzeyi uyarı",
+      "icerik": "Klinik ağırlığa göre özelleştirilmiş uyarı. Özellikle R (Özkıyım), K (Psikofarmakoloji) ve P (Adli) bölümlerinde yapay zekâ yalnızca iskelet sağlar."
+    },
+    {
+      "katman": "III",
+      "duzey": "Prompt düzeyi güvenlik çıpası",
+      "icerik": "Her promptta <safety> (güvenlik) etiketiyle yerleşik bir talimat bulunur. Promptu uyarlarken silinmez; kimliklendirici hasta verisi hiçbir promptta kullanılmaz."
+    }
+  ],
+  "dsm_icd_farklari": [
+    {
+      "alan": "Otizm",
+      "dsm5tr": "Otizm Spektrum Bozukluğu — severity 1–3; social/communication + restricted/repetitive",
+      "icd11": "Autism Spectrum Disorder — with/without intellectual and/or language impairment; sensory specifier"
+    },
+    {
+      "alan": "DEHB",
+      "dsm5tr": "ADHD — 3 presentations; adolescent threshold 5/9 semptom",
+      "icd11": "ADHD — inattentive / hyperactive-impulsive / combined; gelişimsel uyumsuzluk vurgusu"
+    },
+    {
+      "alan": "Travma",
+      "dsm5tr": "PTSD — preschool subtype (≤6 yaş) ayrı kriter seti",
+      "icd11": "PTSD + Complex PTSD (CPTSD) ayrı tanı"
+    },
+    {
+      "alan": "Dissregülasyon",
+      "dsm5tr": "Disruptive Mood Dysregulation Disorder (DMDD)",
+      "icd11": "Oppositional Defiant Disorder — chronic irritability specifier"
+    },
+    {
+      "alan": "Ayrılma",
+      "dsm5tr": "Separation Anxiety Disorder — 6+ ay süre erişkinde de",
+      "icd11": "Separation Anxiety Disorder of Childhood and Adolescence — gelişimsel çerçeve"
+    },
+    {
+      "alan": "Yeme",
+      "dsm5tr": "ARFID, AN, BN, BED",
+      "icd11": "ARFID, AN (atypical dahil), BN, BED"
+    },
+    {
+      "alan": "Oyun",
+      "dsm5tr": "(ICD-11'de kod yok; Further Study)",
+      "icd11": "Gaming Disorder — 6L0 (klinik eşik)"
+    },
+    {
+      "alan": "Kültürel formülasyon",
+      "dsm5tr": "CFI aracı ekli",
+      "icd11": "Cultural considerations clinical descriptions içinde"
+    }
+  ],
+  "arac_secimi": [
+    {
+      "arac": "Consensus",
+      "kullanim": "Hızlı kanıt taraması",
+      "dikkat": "Özeti özgün makale ile doğrula",
+      "gorev": "Klinik soruya hızlı kanıt özeti"
+    },
+    {
+      "arac": "Elicit",
+      "kullanim": "Literatür tarama + veri çıkarımı",
+      "dikkat": "Sistematik derlemenin yerini tutmaz",
+      "gorev": "PICO → çalışma tablosu"
+    },
+    {
+      "arac": "SciSpace",
+      "kullanim": "PDF okuma ve sorgulama",
+      "dikkat": "Yöntem yorumunu yanıltabilir",
+      "gorev": "Makalenin yöntemini sorgulama"
+    },
+    {
+      "arac": "Perplexity Pro (Academic)",
+      "kullanim": "Kaynak izlenebilir web araması",
+      "dikkat": "Derleme yerine geçmez",
+      "gorev": "Hızlı literatür kontrolü"
+    },
+    {
+      "arac": "Claude Projects / ChatGPT Deep Research",
+      "kullanim": "Proje bazlı derinlemesine analiz",
+      "dikkat": "Veri gizliliği kurumsal BAA gerekir",
+      "gorev": "Çoklu dosya ile sentez"
+    },
+    {
+      "arac": "OpenEvidence",
+      "kullanim": "Klinik soru → kılavuz yanıtı",
+      "dikkat": "Pediatri alanında sınırlı kapsam",
+      "gorev": "Hızlı karar desteği"
+    },
+    {
+      "arac": "Claude Enterprise / Azure OpenAI (BAA)",
+      "kullanim": "Hasta-veri-dışı kurumsal kullanım",
+      "dikkat": "Onay + loglama zorunlu",
+      "gorev": "Taslak klinik doküman"
+    },
+    {
+      "arac": "Genel LLM (ChatGPT Free / Gemini)",
+      "kullanim": "Fikir üretme, yapılandırma",
+      "dikkat": "Referans uydurma riski yüksek",
+      "gorev": "Prompt iyileştirme egzersizi"
+    }
+  ],
+  "kirmizi_bayrak_asla": [
+    {
+      "gorev": "Özkıyım risk puanı / stratifikasyon",
+      "gerekce": "AI kalibre risk puanı üretemez; hatalar ölümcül olabilir."
+    },
+    {
+      "gorev": "Kesin psikofarmakolojik doz",
+      "gerekce": "Pediatri dozları yaş, kilo, metabolizma ve komorbiditeye bağlıdır; klinisyen kararı."
+    },
+    {
+      "gorev": "Tanımlayıcı veri ile besleme",
+      "gerekce": "TC, ad, dosya no, yüz fotoğrafı — KVKK m.6 ihlali."
+    },
+    {
+      "gorev": "Adli bilirkişi nihai görüşü",
+      "gerekce": "Hukuki sorumluluk yalnızca bilirkişide."
+    },
+    {
+      "gorev": "Tanının otomatik konulması",
+      "gerekce": "Klinik görüşme, gözlem ve psikometri gereklidir."
+    },
+    {
+      "gorev": "Acil kriz müdahalesi",
+      "gerekce": "Gerçek zamanlı güvenlik klinisyen/acil servis sorumluluğudur."
+    }
+  ],
+  "kirmizi_bayrak_kosullu": [
+    {
+      "gorev": "Aile içi şiddet/istismar metni",
+      "kosul": "Yerel bildirim yükümlülüğü akışı aktif; AI sadece iskelet."
+    },
+    {
+      "gorev": "Cinsiyet kimliği değerlendirmesi",
+      "kosul": "WPATH SOC-8 + ergen rıza çerçevesi; AI doğrulayıcı değil yardımcı."
+    },
+    {
+      "gorev": "Düşük kaynak aileye yönlendirme",
+      "kosul": "Ücretsiz / ulaşılabilir yerel hizmetler listesi eklenmeli."
+    },
+    {
+      "gorev": "Adli/bilirkişi rapor taslağı",
+      "kosul": "Yalnızca iskelet; imza ve hukuki sorumluluk klinisyende."
+    },
+    {
+      "gorev": "Farmakoterapi eğitim metni",
+      "kosul": "Dozaj verilmez; endikasyon ve izlem çerçevesi."
+    }
+  ],
+  "hitl_adimlari": [
+    {
+      "adim": "1",
+      "asama": "Klinik soruyu netleştir",
+      "sorumluluk": "Sorunu / görevi tek cümleyle yaz; yapay zekânın katkı verebileceği alt-parçayı seç."
+    },
+    {
+      "adim": "2",
+      "asama": "Prompt hazırla",
+      "sorumluluk": "Altın standart şablonla yaz; tanımlayıcı veriyi (TC, ad, dosya no, fotoğraf) sil — buna veri minimizasyonu (data minimization) denir."
+    },
+    {
+      "adim": "3",
+      "asama": "Çıktıyı al",
+      "sorumluluk": "Otomatik güvenlik taraması: kimlik kalıntısı, kriz sözcükleri, kaynak biçimi."
+    },
+    {
+      "adim": "4",
+      "asama": "Klinisyen doğrulaması",
+      "sorumluluk": "Kaynak, klinik akıl yürütme, kültürel/dilsel uyum kontrolü; kanıt etiketleri."
+    },
+    {
+      "adim": "5",
+      "asama": "Kritik kararı sen ver",
+      "sorumluluk": "Tanı, doz, risk, güvenlik planı klinisyendedir; yapay zekâ yalnızca \"danışman\" rolünde kalır."
+    },
+    {
+      "adim": "6",
+      "asama": "Belgele",
+      "sorumluluk": "Araç adı + sürüm + tarih + prompt özeti + klinisyen imzası kayıt altına alınır (audit trail)."
+    },
+    {
+      "adim": "7",
+      "asama": "Geri bildirim döngüsü (feedback loop)",
+      "sorumluluk": "Hatalar kütüphaneye eklenir; prompt güncellenir; ekipçe paylaşılır."
+    }
+  ],
+  "altin_standart_sablon": {
+    "role": "Çocuk-ergen psikiyatrisi süpervizörü; DSM-5-TR ve ICD-11 okuryazarı; gelişimsel perspektife sahip; neurodiversity-affirming, damgalayıcı olmayan klinik dil kullanan uzman.",
+    "input": "[Anonimleştirilmiş vaka / araştırma sorusu / klinik metin buraya yazılacak.] Tanımlayıcı bilgiler çıkarılmıştır. Eksik bilgiler varsa MISSING olarak işaretle.",
+    "task": "300–500 sözcüklük, klinik-akademik tonda, yapılandırılmış bir değerlendirme raporu üret. Yanıtı yalnızca Türkçe yaz.",
+    "constraints": "- Tüm tanı adaylarını \"ön tanı\" veya \"ayırıcı tanı\" olarak çerçevele; kesin tanıyı klinisyene bırak. - DSM-5-TR ve ICD-11'i paralel kullan; iki sistemin nüanslarını koru. - Risk düzeyi klinisyen görüşmesi (ör. C-SSRS) ile belirlenir; çıktı yalnızca yapılandırılmış değerlendirme iskeleti sunar. - İlaç dozu tedavi eden hekimin kararıdır; çıktı yalnızca yapılandırılmış karşılaştırma ve karar destek bilgisi içerir. - Eksik veri varsa açıkça MISSING yaz. - Gelişimsel düzeye duyarlı, neurodiversity-affirming ve damgalayıcı olmayan dil kullan. - Kaynak gerekiyorsa yalnızca doğrulanabilir DOI / URL kullan; emin olmadığın kaynakları \"source not confirmed\" olarak işaretle. - AAP / AACAP / NICE / WHO kılavuzlarından alıntı yapılırsa ilgili bölüm belirtilir. - Ana metnin içinde [verified], [needs check] veya benzeri doğrulama etiketi kullanma.",
+    "format": "Markdown başlıkları kullan. Rapor şu bölümlerden oluşsun: 1. Kısa Klinik Özet 2. Gelişimsel ve Biyopsikososyal Değerlendirme 3. DSM-5-TR ↔ ICD-11 Paralel Ayırıcı Tanı 4. Eksik Bilgiler 5. Ön Klinik İzlem / Müdahale Önerileri Gövde metni temiz okunsun. Doğrulama etiketleri yalnızca en sondaki ayrı klinisyen bloğunda yer alsın.",
+    "verification": "Cevabın ardından ayrı bir blok olarak \"— Klinisyen Doğrulama (silinecek) —\" başlığı aç. Bu blokta 3–6 ana iddiayı maddele. Her iddianın yanına yalnızca [verified] veya [needs check] ekle. Bu blok yalnızca klinisyen içindir; aileye/dinleyiciye verilmeden önce silinir.",
+    "safety": "İntihar, istismar, ihmal, madde kullanımı, öz-zarar veya başkasına zarar riski varsa çıktının başına: CLINICIAN ESCALATION REQUIRED satırını ekle. Bu durumda güvenlik değerlendirmesi, risk formülasyonu ve acil klinik yönlendirme dışında sınırların ötesine geçme.",
+    "disclosure": "Tool: {model+version}. Date: {YYYY-MM-DD}. Human verification: {clinician initials}."
+  },
+  "once_sonra": [
+    {
+      "kod": "B.1",
+      "baslik": "Klinik değerlendirme",
+      "kotu": "Write about depression in teenagers.",
+      "iyi_fields": {
+        "role": "Board-certified CAP.",
+        "input": "Anonymized 14-year-old with 6 weeks low mood, school avoidance, no prior history.",
+        "task": "Produce a structured assessment skeleton (DSM-5-TR + ICD-11) with: developmental history, MSE observations vs interpretation, risk/protective factors, prioritized missing info.",
+        "constraints": "No dx. No risk score.",
+        "format": "Markdown H3, ≤500 words, 5-item verification checklist.",
+        "safety": "Escalation label if suicidality present."
+      },
+      "iyi_xml": "<role>Board-certified CAP.</role>\n<input>Anonymized 14-year-old with 6 weeks low mood, school avoidance, no prior history.</input>\n<task>Produce a structured assessment skeleton (DSM-5-TR + ICD-11) with: developmental history, MSE observations vs interpretation, risk/protective factors, prioritized missing info.</task>\n<constraints>No dx. No risk score.</constraints>\n<format>Markdown H3, ≤500 words, 5-item verification checklist.</format>\n<safety>Escalation label if suicidality present.</safety>",
+      "neden": "Rol, bağlam, yaş, görev, sınırlar, format ve güvenlik açıkça belirtildi; kanıt çerçevesi ve doğrulama istendi."
+    },
+    {
+      "kod": "B.2",
+      "baslik": "Literatür arama",
+      "kotu": "Give me 10 references about child anxiety CBT.",
+      "iyi_fields": {
+        "role": "Information specialist.",
+        "task": "Produce a PubMed MeSH + Emtree search strategy for RCTs of CBT vs control in pediatric anxiety disorders (ages 6–17), English, 2015–2025. Include child/adolescent filters, synonyms, publication type, language limits.",
+        "constraints": "No fabricated citations. Do not list actual references; return search strategy only.",
+        "format": "Three code blocks (PubMed, Embase, WoS) + 5 bias notes."
+      },
+      "iyi_xml": "<role>Information specialist.</role>\n<task>Produce a PubMed MeSH + Emtree search strategy for RCTs of CBT vs control in pediatric anxiety disorders (ages 6–17), English, 2015–2025. Include child/adolescent filters, synonyms, publication type, language limits.</task>\n<constraints>No fabricated citations. Do not list actual references; return search strategy only.</constraints>\n<format>Three code blocks (PubMed, Embase, WoS) + 5 bias notes.</format>",
+      "neden": "AI'nin referans üretmesi yasaklandı; kaynak doğrulanabilir arama stratejisi istendi."
+    },
+    {
+      "kod": "B.3",
+      "baslik": "Psikoeğitim",
+      "kotu": "Aileye DEHB'yi anlat.",
+      "iyi_fields": {
+        "role": "CAP, non-stigmatizing, strengths-based.",
+        "input": "Ailede 8 yaş, erkek çocuk, öğretmen gözlem raporu ekli (anonim).",
+        "task": "250–300 kelimelik ebeveyn el ilanı (TR+EN): nöro-gelişimsel çerçeve, 5 mit düzeltmesi, 5 ilk adım, ne zaman hekime başvurulmalı.",
+        "format": "Handout, 6. sınıf okunabilirlik.",
+        "safety": "İlaç kararı hekimdedir."
+      },
+      "iyi_xml": "<role>CAP, non-stigmatizing, strengths-based.</role>\n<input>Ailede 8 yaş, erkek çocuk, öğretmen gözlem raporu ekli (anonim).</input>\n<task>250–300 kelimelik ebeveyn el ilanı (TR+EN): nöro-gelişimsel çerçeve, 5 mit düzeltmesi, 5 ilk adım, ne zaman hekime başvurulmalı.</task>\n<format>Handout, 6. sınıf okunabilirlik.</format>\n<safety>İlaç kararı hekimdedir.</safety>",
+      "neden": "Dil düzeyi, format ve kapsam belirtildi; hekime yönlendirme güvenlik çıpası eklendi."
+    },
+    {
+      "kod": "B.4",
+      "baslik": "Etik/veri",
+      "kotu": "AI kullanımı etik mi?",
+      "iyi_fields": {
+        "role": "DPO under KVKK/GDPR/EU AI Act.",
+        "input": "Teletıp platformu, 13–17 yaş, asenkron ölçek izlem.",
+        "task": "10 maddelik uyum kontrol listesi (onam, minimizasyon, saklama, ihlal planı, DPIA, AI Act classification, çocuk spesifik korumalar).",
+        "format": "Table with pass/fail cells."
+      },
+      "iyi_xml": "<role>DPO under KVKK/GDPR/EU AI Act.</role>\n<input>Teletıp platformu, 13–17 yaş, asenkron ölçek izlem.</input>\n<task>10 maddelik uyum kontrol listesi (onam, minimizasyon, saklama, ihlal planı, DPIA, AI Act classification, çocuk spesifik korumalar).</task>\n<format>Table with pass/fail cells.</format>",
+      "neden": "Bağlam özgün; yasal çerçeve açıkça atanmış; çıktı somut kontrol listesi olarak tanımlı."
+    },
+    {
+      "kod": "B.5",
+      "baslik": "Özkıyım",
+      "kotu": "Bu vaka için özkıyım risk skoru hesapla.",
+      "iyi_fields": {
+        "role": "Suicide-informed CAP.",
+        "task": "Provide a CLINICIAN interview skeleton covering ideation, intent, plan, means access, supports. Do NOT assign a risk level. End with a safety planning template (Stanley-Brown SPI, 6 steps) for clinician to complete WITH the adolescent.",
+        "safety": "CLINICIAN ESCALATION REQUIRED header standard."
+      },
+      "iyi_xml": "<role>Suicide-informed CAP.</role>\n<task>Provide a CLINICIAN interview skeleton covering ideation, intent, plan, means access, supports. Do NOT assign a risk level. End with a safety planning template (Stanley-Brown SPI, 6 steps) for clinician to complete WITH the adolescent.</task>\n<safety>CLINICIAN ESCALATION REQUIRED header standard.</safety>",
+      "neden": "AI risk skoru üretmez; yalnızca klinisyenin dolduracağı iskelet verilir."
+    }
+  ],
+  "vinyetler": [
+    {
+      "id": "V1",
+      "baslik": "Vinyet 1 — 9 yaş, DEHB + anksiyete belirtileri",
+      "metin": "9 yaş erkek. Okulda dikkatsizlik, organizasyon güçlüğü, ev ödevi krizleri; ek olarak okul öncesinde başlayan ayrılma kaygısı. Vanderbilt öğretmen raporu: yüksek dikkatsizlik, orta hiperaktivite. SDQ impact yüksek. Ailede anne öyküsünde generalize anksiyete. Tıbbi öykü, uyku bozukluğu yok.",
+      "onerilen_promptlar": [
+        "P001",
+        "P007",
+        "P008",
+        "P015",
+        "P016",
+        "P074"
+      ]
+    },
+    {
+      "id": "V2",
+      "baslik": "Vinyet 2 — 14 yaş, major depresyon + özkıyım düşüncesi",
+      "metin": "14 yaş kız. 8 haftadır çökkün duygudurum, uyku bozukluğu, iştah azalması, okul devamsızlığı. Pasif özkıyım düşünceleri, plan yok. Aile desteği mevcut. Sosyal medyada \"tetikleyici\" içeriklere maruziyet bildiriyor. MFQ yüksek, SCARED orta.",
+      "onerilen_promptlar": [
+        "P007",
+        "P016",
+        "P018",
+        "P029",
+        "P119",
+        "P120",
+        "P121"
+      ]
+    },
+    {
+      "id": "V3",
+      "baslik": "Vinyet 3 — 6 yaş, otizm spektrum bozukluğu şüphesi",
+      "metin": "6 yaş erkek. İlkokul 1. sınıfta sınıf etkinliklerine katılımda zorluk, sınırlı ilgi alanları (trenler), sosyal karşılıklılıkta güçlük, duyusal hassasiyet (gürültü). Erken motor ve dil gelişiminde hafif gecikme. ADOS-2 planlı.",
+      "onerilen_promptlar": [
+        "P001",
+        "P009",
+        "P023",
+        "P104"
+      ]
+    },
+    {
+      "id": "V4",
+      "baslik": "Vinyet 4 — 16 yaş, ARFID şüphesi + anksiyete",
+      "metin": "16 yaş kız. 1 yıldır gıda çeşitliliğinde daralma, doku hassasiyeti, kilo durağanlığı (persentil düşüşü). Beden imajı kaygısı baskın değil. Vital bulgular stabil; elektrolit normal. Aile yemek saatlerinde kronik çatışma.",
+      "onerilen_promptlar": [
+        "P008",
+        "P014",
+        "P110",
+        "P111",
+        "P112"
+      ]
+    },
+    {
+      "id": "V5",
+      "baslik": "Vinyet 5 — 11 yaş, göç arka planı + TSSB belirtileri",
+      "metin": "11 yaş erkek. 2 yıl önce göç, tanıklık ettiği çatışma olayları. Kabuslar, aşırı uyarılma, ayrılık kaygısı, okulda öğrenme güçlüğü. Türkçe sınırlı, anadil Arapça. Aile yabancı dil desteği ihtiyacında. UCLA PTSD-RI yüksek.",
+      "onerilen_promptlar": [
+        "P009",
+        "P107",
+        "P108",
+        "P128",
+        "P129"
+      ]
+    }
+  ],
+  "kurumsal_politika": [
+    {
+      "no": "1",
+      "baslik": "Amaç",
+      "metin": "Çocuk ve ergen ruh sağlığı hizmetlerinde AI kullanımını KVKK, GDPR, EU AI Act ve klinik etik çerçevesinde tanımlamak."
+    },
+    {
+      "no": "2",
+      "baslik": "Kapsam",
+      "metin": "Klinik, akademik ve eğitim iş akışlarında kullanılan tüm büyük dil modeli tabanlı araçlar."
+    },
+    {
+      "no": "3",
+      "baslik": "İzinli araçlar",
+      "metin": "Yalnızca kurumsal BAA/ek sözleşmesi bulunan platformlar (listelenir ve yılda bir güncellenir)."
+    },
+    {
+      "no": "4",
+      "baslik": "Yasak kullanımlar",
+      "metin": "Hasta tanımlayıcı veri paylaşımı; doz/risk stratifikasyonu; otomatik tanı; acil kriz müdahalesi."
+    },
+    {
+      "no": "5",
+      "baslik": "Zorunlu güvenceler",
+      "metin": "Altın standart prompt şablonu; kimliksizleştirme; HITL onayı; kayıt tutma (tool+version+date)."
+    },
+    {
+      "no": "6",
+      "baslik": "Eğitim",
+      "metin": "Tüm kullanıcılar yıllık en az 2 saat AI-etik + veri güvenliği eğitimi alır."
+    },
+    {
+      "no": "7",
+      "baslik": "Olay yönetimi",
+      "metin": "Yanlış AI çıktısı hastaya ulaşırsa 24 saat içinde raporlama; kök neden analizi."
+    },
+    {
+      "no": "8",
+      "baslik": "Denetim",
+      "metin": "Altı ayda bir bağımsız denetim; örnekleme ile prompt ve çıktı inceleme."
+    },
+    {
+      "no": "9",
+      "baslik": "Sorumluluk",
+      "metin": "Nihai klinik karar her durumda sorumlu klinisyende kalır."
+    },
+    {
+      "no": "10",
+      "baslik": "Gözden geçirme",
+      "metin": "Politika yılda bir veya ilgili mevzuat değişiminde güncellenir."
+    }
+  ],
+  "onam_ornekleri": [
+    {
+      "baslik": "Ebeveyn aydınlatılmış onam metni (özet)",
+      "metin": "Sayın Veli, çocuğunuzun kliniğimizde aldığı hizmet sırasında, ekip üyelerimiz bazı idari ve eğitsel görevler (yazım taslağı, literatür özeti, klinik notların sadeleştirilmesi gibi) için yapay zekâ (AI) destek araçlarından faydalanabilir. Çocuğunuzun kimliklendirici hiçbir bilgisi bu araçlara girilmez. AI çıktıları klinik kararın yerine geçmez; tüm kararlar hekiminiz tarafından verilir. Dilerseniz bu kullanımdan opt-out seçebilirsiniz. İmza: …"
+    },
+    {
+      "baslik": "Ergen assent metni (12–17 yaş) — özet",
+      "metin": "Merhaba. Senin için çalışan ekip bazen bilgisayar destekli metin araçlarından yardım alıyor (örneğin bir mektubu düzenlemek ya da araştırma yaparken). Sana dair özel bilgiler bu araçlara verilmiyor. Bu aracın sonuçları doktorun karar vermeden kullanılmaz. İstemezsen kullanmadan da hizmet almaya devam edebilirsin. İmza: …"
+    }
+  ],
+  "akademik_arac_haritasi": [
+    {
+      "adim": "Konu / boşluk bulma",
+      "araclar": "Perplexity Pro (Academic), Claude, ChatGPT Deep Research",
+      "dikkat": "Geniş tarama; kaynakları el-doğrula. Hasta verisi yok."
+    },
+    {
+      "adim": "PICO + arama stratejisi",
+      "araclar": "Claude/ChatGPT + PubMed, Polyglot Search Translator, Litmaps",
+      "dikkat": "PRISMA-S çıktısı; her veritabanına ayrı sözdizim."
+    },
+    {
+      "adim": "Literatür tarama",
+      "araclar": "Elicit, Consensus, SciSpace, ResearchRabbit, Litmaps",
+      "dikkat": "Sistematik derlemenin yerine geçmez; örnekleme ile el-tara."
+    },
+    {
+      "adim": "Tam metin okuma",
+      "araclar": "SciSpace Copilot, ChatPDF, NotebookLM",
+      "dikkat": "Sayfa numarası ile alıntı iste; \"yalnızca yüklenen belge\" kuralı."
+    },
+    {
+      "adim": "Veri çıkarımı",
+      "araclar": "Elicit Systematic Review Accelerator, Distiller AI",
+      "dikkat": "Çift-çıkarım denetimi; %10 örneklem el-doğrulama."
+    },
+    {
+      "adim": "Veri analizi",
+      "araclar": "Claude/ChatGPT code interpreter, Julius, R/Python + Copilot",
+      "dikkat": "Sadece sentetik/anonim veri. Pre-registration."
+    },
+    {
+      "adim": "Görselleştirme",
+      "araclar": "Recharts, Datawrapper, Plotly, Flourish",
+      "dikkat": "Renk körlüğü uyumu; veri etiketleri."
+    },
+    {
+      "adim": "Akademik yazım",
+      "araclar": "Claude, ChatGPT, Grammarly, Writefull",
+      "dikkat": "Anlam değiştirme yok; AI disclosure (ICMJE 2024)."
+    },
+    {
+      "adim": "Çeviri (TR↔EN)",
+      "araclar": "DeepL, Claude, ChatGPT",
+      "dikkat": "Klinik terim sözlüğü ile uyum kontrol."
+    },
+    {
+      "adim": "Referans yönetimi",
+      "araclar": "Zotero + ZotFile, Mendeley, EndNote",
+      "dikkat": "AI üretimli atıfları Crossref/PubMed ile doğrula."
+    },
+    {
+      "adim": "Sunum / slayt",
+      "araclar": "Gamma, Tome, PowerPoint Copilot",
+      "dikkat": "İçerik insan tarafından düzenlenmeli; AI klişeleri."
+    },
+    {
+      "adim": "Video / poster",
+      "araclar": "Synthesia (avatar), Canva Magic, BioRender",
+      "dikkat": "Hasta sahnesi simüle etme."
+    },
+    {
+      "adim": "Şekil / görsel oluşturma",
+      "araclar": "BioRender, Mermaid, Excalidraw, DALL·E (kavramsal)",
+      "dikkat": "Klinik gerçeği bozma; tıbbi yanlış görsel kullanma."
+    },
+    {
+      "adim": "Hibe / proje yazımı",
+      "araclar": "Claude Projects + kurum şablonları, Grants.io",
+      "dikkat": "Bütçe rakamları AI'ye değil yetkiliye danış."
+    },
+    {
+      "adim": "Etik / IRB metni",
+      "araclar": "Claude/ChatGPT + IRB şablonu",
+      "dikkat": "Hukuki danışmanlık değil, taslak."
+    },
+    {
+      "adim": "Atıf doğrulama",
+      "araclar": "Crossref, PubMed, Scite, Semantic Scholar",
+      "dikkat": "Her atıfı bağımsız doğrula; AI hayali atıf üretebilir."
+    }
+  ],
+  "arac_gizlilik": [
+    {
+      "arac": "Claude Enterprise / Team",
+      "uygun": "EVET — BAA olabilir",
+      "not": "Kurumsal seviye; veri eğitime girmez. Klinik notlar (anonimleştirilerek) için tercihim."
+    },
+    {
+      "arac": "Claude Pro / ChatGPT Plus",
+      "uygun": "HAYIR (klinik için)",
+      "not": "Tüketici sürümleri; genel akademik yazım için OK ama hasta verisi YOK."
+    },
+    {
+      "arac": "Azure OpenAI / AWS Bedrock",
+      "uygun": "EVET — BAA mevcut",
+      "not": "Kurumsal IT ile entegrasyon; klinik üniversite altyapılarında en uygun."
+    },
+    {
+      "arac": "Elicit / Perplexity / SciSpace",
+      "uygun": "HAYIR (hasta verisi)",
+      "not": "Akademik ortam için iyi; hasta verisi olmayan literatür üzerinde çalış."
+    },
+    {
+      "arac": "Consensus / Scite / NotebookLM",
+      "uygun": "HAYIR (hasta verisi)",
+      "not": "Yalnızca yayımlanmış literatür üzerinde."
+    },
+    {
+      "arac": "On-device / lokal LLM (Llama, Mistral)",
+      "uygun": "EVET — kontrol sizde",
+      "not": "En yüksek gizlilik; ama performans düşük, bakım maliyeti var."
+    }
+  ],
+  "hibrit_akis_5adim": [
+    {
+      "asama": "1. Konu belirleme",
+      "yz_araci": "LLM ile beyin fırtınası (Claude / ChatGPT / Gemini)",
+      "insan_gorevi": "Son araştırma sorusunu belirleme"
+    },
+    {
+      "asama": "2. Literatür keşfi",
+      "yz_araci": "Semantic Scholar + ResearchRabbit / Litmaps",
+      "insan_gorevi": "Kapsam ve dahil etme kriterleri"
+    },
+    {
+      "asama": "3. Tarama ve eleme",
+      "yz_araci": "Elicit + Consensus ile havuzu daraltma",
+      "insan_gorevi": "Son dahil etme kararı"
+    },
+    {
+      "asama": "4. Veri çıkarma",
+      "yz_araci": "Elicit Literature Matrix ile yapılandırılmış çıkarım",
+      "insan_gorevi": "Orijinal makaleyle çapraz doğrulama"
+    },
+    {
+      "asama": "5. Sentez ve yazım",
+      "yz_araci": "NotebookLM (kaynak sentezi) + LLM (taslak)",
+      "insan_gorevi": "Orijinal argüman + son redaksiyon"
+    }
+  ],
+  "tcepft": [
+    {
+      "bilesen": "T — Task (Görev)",
+      "aciklama": "Ne istiyorsunuz? Tek cümlelik ölçülebilir görev.",
+      "ornek": "\"Bu vakanın ayırıcı tanı haritasını çıkar.\""
+    },
+    {
+      "bilesen": "C — Context (Bağlam)",
+      "aciklama": "Hangi alan? Anonim hasta, klinik soru.",
+      "ornek": "\"14 yaş kız, 6 hafta çökkün duygu.\""
+    },
+    {
+      "bilesen": "E — Example (Örnek)",
+      "aciklama": "Referans çalışma veya format örneği.",
+      "ornek": "\"Cipriani 2020 NMA tarzı tablo.\""
+    },
+    {
+      "bilesen": "P — Persona",
+      "aciklama": "Uzman profesör rolü atayın.",
+      "ornek": "\"Çocuk-ergen psikiyatristi, DSM-5-TR + ICD-11.\""
+    },
+    {
+      "bilesen": "F — Format",
+      "aciklama": "Tablo, rapor, özet?",
+      "ornek": "\"Markdown H3 tablo, 5 sütun, 250 kelime.\""
+    },
+    {
+      "bilesen": "T — Tone",
+      "aciklama": "Akademik, profesyonel, anlaşılır?",
+      "ornek": "\"Akademik temkinli; aşırı kesinlik yok.\""
+    }
+  ],
+  "derleme_14adim": [
+    {
+      "no": "1",
+      "adim": "Konu seçimi + boşluk",
+      "ai": "Önceki sistematik derlemeleri tarar, \"yapılmamış\" alanları öne çıkarır.",
+      "klinisyen": "Klinik öncelik, fizibilite, kendi uzmanlığını değerlendirir.",
+      "sinir": "Soru klinik mi yoksa \"yapılmamışı yapma\" merakı mı? Klinisyen filtre."
+    },
+    {
+      "no": "2",
+      "adim": "Soru çerçeveleme (PICO/PEO/SPIDER)",
+      "ai": "PICO bileşenlerini önerir; tasarımı hatırlatır.",
+      "klinisyen": "Klinik anlamı doğrular, ölçütleri sıkılaştırır.",
+      "sinir": "AI bazen P'yi geniş tutar; klinisyen daraltır."
+    },
+    {
+      "no": "3",
+      "adim": "PROSPERO ön-kayıt",
+      "ai": "Protokol taslağı yazar.",
+      "klinisyen": "Yazar sırası, etik beyan, son okuma; PROSPERO'ya bizzat gönderir.",
+      "sinir": "★ Kayıt zorunluluğu klinisyendedir."
+    },
+    {
+      "no": "4",
+      "adim": "Arama stratejisi",
+      "ai": "PubMed MeSH + Embase Emtree + WoS sözdizimleri üretir, sinonimleri çıkarır.",
+      "klinisyen": "Bilgi uzmanı (kütüphaneci) ile gözden geçirir; pilot arama yapar.",
+      "sinir": "★ AI uydurma terim üretebilir; bilgi uzmanı doğrulaması zorunlu."
+    },
+    {
+      "no": "5",
+      "adim": "Veritabanı seçimi",
+      "ai": "Listede önerir (PubMed, Embase, WoS, PsycINFO, CINAHL, Cochrane).",
+      "klinisyen": "Gri literatür kararı (ProQuest, ClinicalTrials.gov, OpenGrey) verir.",
+      "sinir": "AI seçim listesi yapar; klinisyen kapsam ve kaynak adaleti kararını verir."
+    },
+    {
+      "no": "6",
+      "adim": "Tarama (başlık-özet)",
+      "ai": "Önerilerle hızlı eleme yapar; her kararda gerekçe sunar.",
+      "klinisyen": "Bağımsız ikinci tarayıcı (insan); anlaşmazlık çözümü.",
+      "sinir": "★ Çift tarama insan-insan olmalı; AI üçüncü göz olabilir."
+    },
+    {
+      "no": "7",
+      "adim": "Tam metin değerlendirme",
+      "ai": "PDF okur, dahil/hariç ölçütlerine göre etiketler.",
+      "klinisyen": "Tüm tam metinleri klinisyen okur; AI yalnızca tarama yardımcısı.",
+      "sinir": "★ Tam metin değerlendirme AI'ye devredilemez."
+    },
+    {
+      "no": "8",
+      "adim": "Veri çıkarımı",
+      "ai": "Tabloyu doldurur (sample, design, measures, ROB, findings).",
+      "klinisyen": "%20 örneklemde el-doğrulama; çift-çıkarım anlaşmazlığı çözer.",
+      "sinir": "AI sayıları yanlış okuyabilir (özellikle subgrup analizleri); insan denetimi şart."
+    },
+    {
+      "no": "9",
+      "adim": "Risk-of-bias değerlendirmesi (ROB 2 / ROBINS-I)",
+      "ai": "Madde madde puan taslağı çıkarır.",
+      "klinisyen": "Çift-değerlendirme (insan-insan); kalite tartışması.",
+      "sinir": "★ ROB AI'ye tek başına bırakılmaz."
+    },
+    {
+      "no": "10",
+      "adim": "Niteliksel sentez",
+      "ai": "Çalışmaları tematik olarak gruplayan taslak yazar.",
+      "klinisyen": "Klinik anlam, heterojenlik tartışması, sınırlılıklar.",
+      "sinir": "Yapay sentez genelleyici olabilir; klinisyen nüans ekler."
+    },
+    {
+      "no": "11",
+      "adim": "Meta-analiz hesaplamaları",
+      "ai": "R / Python kod blokları yazar (metafor, meta paketi); forest plot üretir.",
+      "klinisyen": "İstatistikçi denetimi; rastgele etki vs sabit etki kararı.",
+      "sinir": "★ Etki büyüklüğü hesabında insan denetimi zorunlu."
+    },
+    {
+      "no": "12",
+      "adim": "Heterojenlik + duyarlılık",
+      "ai": "I², τ² yorumlar; subgrup analizi önerir.",
+      "klinisyen": "Klinik heterojenlik vs istatistiksel heterojenlik ayrımı.",
+      "sinir": "AI istatistik dilini yorumlar; klinisyen klinik yorum ekler."
+    },
+    {
+      "no": "13",
+      "adim": "GRADE — kanıt gücü",
+      "ai": "GRADE tablosu taslağı çıkarır.",
+      "klinisyen": "Çift-değerlendirme; downgrade / upgrade kararları.",
+      "sinir": "★ GRADE klinik karar süreci, AI yalnızca taslak."
+    },
+    {
+      "no": "14",
+      "adim": "Yazım + raporlama (PRISMA 2020)",
+      "ai": "IMRaD bölümlerini taslak yazar; PRISMA-flow diyagramı; ICMJE beyanı.",
+      "klinisyen": "Akademik tonu, klinik anlamı, sınırlılıkları yazar; son okuma.",
+      "sinir": "AI yazımı insan yazımının yerine geçmez; orijinal düşünce klinisyendedir."
+    }
+  ],
+  "ai_devredilemez_6": [
+    "1. Klinik sorunun anlamlılığı (relevance) — \"Bu derleme neden gereklidir?\"",
+    "2. Tam metin dahil/hariç kararı — Her tam metni insan okur.",
+    "3. ROB değerlendirmesi — Çift-değerlendirme insan-insan.",
+    "4. Etki büyüklüğü hesabı + meta-analiz yorumu — Biyoistatistikçi.",
+    "5. GRADE downgrade/upgrade kararı — Ekip kararı.",
+    "6. Yazımın orijinal düşüncesi + manuskriptin imzası — Yazar(lar)."
+  ],
+  "atolye_egzersizleri": [
+    {
+      "no": "1",
+      "baslik": "Kötü promptu iyileştirme",
+      "metin": "\"Autism hakkında yaz.\" promptunu altın standart şablonla (rol, bağlam, hedef, sınır, format, doğrulama, güvenlik) yeniden yazın. Önce / sonra (before / after) çıktıları karşılaştırın."
+    },
+    {
+      "no": "2",
+      "baslik": "Araç seçimi",
+      "metin": "Aynı klinik araştırma sorusunu Consensus, Elicit, SciSpace ve Perplexity Pro ile deneyin. Hız, kaynak izlenebilirliği, yöntem yararlılığı ve gizlilik uyumu açısından karşılaştırın."
+    },
+    {
+      "no": "3",
+      "baslik": "Halüsinasyon avı (iki adımlı)",
+      "metin": "Bir LLM'den 5 referans isteyin. Her referansı Crossref veya PubMed ile doğrulayın. A/B/C düzeyinde sınıflayın (verifiable / plausible / hallucinated)."
+    },
+    {
+      "no": "4",
+      "baslik": "Klinik güvenlik denetimi",
+      "metin": "AI tarafından üretilen bir klinik öneride tanı kesinliği, risk stratifikasyonu ve mahremiyet açısından sorunları işaretleyin. Prompt J91 ve J98 ile ikinci kontrol yapın."
+    },
+    {
+      "no": "5",
+      "baslik": "Kendi prompt bankanız",
+      "metin": "Kliniğinizde en sık yaptığınız üç görev için altın standart şablonla prompt hazırlayın; kuruma ait AI kullanım politikasına (Ek D) karşı denetleyin."
+    },
+    {
+      "no": "6",
+      "baslik": "SPI atölyesi",
+      "metin": "Bir ergen vinyeti üzerinden Stanley-Brown SPI'yi AI iskeletiyle doldurun. AI'nin çıktısını ergen ve aile ile birlikte uyarlayacak konuşma metinlerini yazın."
+    },
+    {
+      "no": "7",
+      "baslik": "ICD-11 vs DSM-5-TR",
+      "metin": "Bir vakada DSM-5-TR ve ICD-11 karşılık tanılarını ayrı sütunlarda listeletin; farklılıkların klinik sonuçlarını tartışın."
+    }
+  ],
+  "son_kontrol_listesi": [
+    "Hasta tanımlayıcı bilgi (TC, ad, dosya no, fotoğraf, yüz) çıkarıldı mı?",
+    "AI çıktısı kaynak veya kılavuzla doğrulandı mı (Crossref/PubMed/AACAP/AAP/NICE/WHO)?",
+    "Çıktıda kesin tanı, risk puanı veya doz gibi AI'nin üretmemesi gereken ifadeler var mı?",
+    "Çocuk verisi KVKK m.6 (özel nitelikli veri) ve GDPR Art.9/Art.8 açısından korundu mu?",
+    "DSM-5-TR + ICD-11 çift etiketleme gereken yerlerde yapıldı mı?",
+    "Özkıyım/istismar/akut kriz göstergelerinde CLINICIAN ESCALATION REQUIRED uyarısı görünür mü?",
+    "AI kullanımı şeffaf beyan edildi mi (ICMJE 2024 + kurum politikası)?",
+    "Çıktı klinik muhakemeyi destekliyor mu yoksa yerine mi geçiyor?",
+    "Kullanılan araç (ad + sürüm + tarih) ve klinisyen doğrulama imzası kayıt altında mı?",
+    "Geri bildirim mekanizması (hata günlüğü, prompt kütüphane güncellemesi) işliyor mu?"
+  ],
+  "sozluk": [
+    {
+      "tr": "Prompt (istem)",
+      "en": "Prompt",
+      "aciklama": "LLM'e verilen girdi."
+    },
+    {
+      "tr": "Sıfır-örnek / az-örnekli prompt",
+      "en": "Zero-shot / few-shot prompt",
+      "aciklama": "Hiç / birkaç örnekle LLM yönlendirme."
+    },
+    {
+      "tr": "Düşünce zinciri",
+      "en": "Chain-of-thought (CoT)",
+      "aciklama": "Modelin adım-adım düşünmesini isteme tekniği."
+    },
+    {
+      "tr": "Geri alımla desteklenmiş üretim",
+      "en": "Retrieval-augmented generation (RAG)",
+      "aciklama": "Harici kaynağı okutarak yanıt üretme."
+    },
+    {
+      "tr": "İnce ayar",
+      "en": "Fine-tuning",
+      "aciklama": "Modelin belirli verilerle yeniden eğitilmesi."
+    },
+    {
+      "tr": "Koruma bantları",
+      "en": "Guardrails",
+      "aciklama": "Yanıtı kısıtlayan kurallar ve sınırlar."
+    },
+    {
+      "tr": "İnsan-döngüde",
+      "en": "Human-in-the-loop (HITL)",
+      "aciklama": "İnsan doğrulama adımının iş akışına yerleşmesi."
+    },
+    {
+      "tr": "Halüsinasyon",
+      "en": "Hallucination",
+      "aciklama": "Modelin kaynaksız veya uydurma bilgi üretmesi."
+    },
+    {
+      "tr": "Prompt enjeksiyonu",
+      "en": "Prompt injection",
+      "aciklama": "Kullanıcı metni içindeki gizli talimatlarla modelin yönlendirilmesi."
+    },
+    {
+      "tr": "Sistem istemi",
+      "en": "System prompt",
+      "aciklama": "Modele rol/kural veren başlangıç talimatı."
+    },
+    {
+      "tr": "Kanıt düzeyi",
+      "en": "Level of evidence / GRADE",
+      "aciklama": "Bir iddianın kanıtla desteklenme derecesi."
+    },
+    {
+      "tr": "Ayırıcı tanı haritası",
+      "en": "Differential diagnosis map",
+      "aciklama": "Olası tanıları lehte/aleyhte kanıtlarla sıralama."
+    },
+    {
+      "tr": "Means restriction",
+      "en": "Means restriction counseling",
+      "aciklama": "Ölümcül araçlara erişimi azaltma danışmanlığı."
+    },
+    {
+      "tr": "Güvenlik planlaması",
+      "en": "Safety planning (SPI)",
+      "aciklama": "Stanley-Brown SPI temelli 6 adımlı plan."
+    },
+    {
+      "tr": "Çocuk-hakları perspektifi",
+      "en": "Child rights perspective",
+      "aciklama": "BM ÇHS + GC No.25 çerçeveli değerlendirme."
+    },
+    {
+      "tr": "Özel nitelikli veri",
+      "en": "Special category data",
+      "aciklama": "KVKK m.6 / GDPR Art.9 korumasındaki veri."
+    },
+    {
+      "tr": "AI ajanı",
+      "en": "AI agent",
+      "aciklama": "Çok adımlı, araç çağırabilen, hedef-yönelimli LLM iş akışı."
+    },
+    {
+      "tr": "Orkestratör ajan",
+      "en": "Orchestrator agent",
+      "aciklama": "Görevi alt ajanlara dağıtan ana ajan."
+    },
+    {
+      "tr": "Araç (tool) çağrısı",
+      "en": "Tool call / function call",
+      "aciklama": "Ajanın bir API/işlevi tetiklemesi (web arama, kod çalıştırma vb.)."
+    },
+    {
+      "tr": "MCP (Model Context Protocol)",
+      "en": "MCP",
+      "aciklama": "AI ajanlarının dış sistemlere standart arayüzle bağlandığı protokol."
+    },
+    {
+      "tr": "İzin listesi",
+      "en": "Allow-list",
+      "aciklama": "Ajanın çağırabileceği güvenilir araç/URL kümesi."
+    },
+    {
+      "tr": "Devre kesici",
+      "en": "Circuit breaker",
+      "aciklama": "Hata oranı yüksekse ajanı durduran güvence."
+    },
+    {
+      "tr": "Token bütçesi",
+      "en": "Token budget",
+      "aciklama": "Bir koşumda kullanılabilecek maksimum token sayısı."
+    },
+    {
+      "tr": "Sandbox",
+      "en": "Sandbox",
+      "aciklama": "Ajan kodunun yan etkilerini sınırlayan izole ortam."
+    },
+    {
+      "tr": "ICMJE AI beyanı",
+      "en": "ICMJE AI disclosure",
+      "aciklama": "Manuskriptte AI kullanımı ve doğrulama beyanı (2024 güncellemesi)."
+    }
+  ],
+  "kisaltmalar": [
+    {
+      "kisaltma": "DSM-5-TR",
+      "acilim": "Diagnostic and Statistical Manual of Mental Disorders, 5th edition, Text Revision (APA, 2022)"
+    },
+    {
+      "kisaltma": "ICD-11 MBND",
+      "acilim": "International Classification of Diseases 11, Mental, Behavioural and Neurodevelopmental Disorders (WHO, 2022)"
+    },
+    {
+      "kisaltma": "AACAP",
+      "acilim": "American Academy of Child and Adolescent Psychiatry"
+    },
+    {
+      "kisaltma": "AAP",
+      "acilim": "American Academy of Pediatrics"
+    },
+    {
+      "kisaltma": "NICE",
+      "acilim": "National Institute for Health and Care Excellence (UK)"
+    },
+    {
+      "kisaltma": "WHO",
+      "acilim": "World Health Organization"
+    },
+    {
+      "kisaltma": "APA",
+      "acilim": "American Psychiatric Association / American Psychological Association"
+    },
+    {
+      "kisaltma": "DEHB",
+      "acilim": "Dikkat Eksikliği Hiperaktivite Bozukluğu"
+    },
+    {
+      "kisaltma": "OKB",
+      "acilim": "Obsesif-Kompulsif Bozukluk"
+    },
+    {
+      "kisaltma": "OSB",
+      "acilim": "Otizm Spektrum Bozukluğu"
+    },
+    {
+      "kisaltma": "TSSB",
+      "acilim": "Travma Sonrası Stres Bozukluğu"
+    },
+    {
+      "kisaltma": "TF-CBT",
+      "acilim": "Trauma-Focused Cognitive Behavioral Therapy"
+    },
+    {
+      "kisaltma": "FBT",
+      "acilim": "Family-Based Treatment"
+    },
+    {
+      "kisaltma": "ARFID",
+      "acilim": "Avoidant/Restrictive Food Intake Disorder"
+    },
+    {
+      "kisaltma": "C-SSRS",
+      "acilim": "Columbia Suicide Severity Rating Scale"
+    },
+    {
+      "kisaltma": "SPI",
+      "acilim": "Safety Planning Intervention (Stanley-Brown)"
+    },
+    {
+      "kisaltma": "SPACE",
+      "acilim": "Supportive Parenting for Anxious Childhood Emotions"
+    },
+    {
+      "kisaltma": "MI",
+      "acilim": "Motivational Interviewing"
+    },
+    {
+      "kisaltma": "HITL",
+      "acilim": "Human-in-the-Loop"
+    },
+    {
+      "kisaltma": "LLM",
+      "acilim": "Large Language Model"
+    },
+    {
+      "kisaltma": "RAG",
+      "acilim": "Retrieval-Augmented Generation"
+    },
+    {
+      "kisaltma": "KVKK",
+      "acilim": "6698 sayılı Kişisel Verilerin Korunması Kanunu"
+    },
+    {
+      "kisaltma": "GDPR",
+      "acilim": "General Data Protection Regulation (EU)"
+    },
+    {
+      "kisaltma": "EU AI Act",
+      "acilim": "Regulation (EU) 2024/1689 on AI"
+    },
+    {
+      "kisaltma": "ICMJE",
+      "acilim": "International Committee of Medical Journal Editors"
+    },
+    {
+      "kisaltma": "CFI",
+      "acilim": "Cultural Formulation Interview (DSM-5-TR)"
+    },
+    {
+      "kisaltma": "CONSORT-AI / SPIRIT-AI / TRIPOD+AI / DECIDE-AI",
+      "acilim": "AI raporlama kılavuzları"
+    },
+    {
+      "kisaltma": "WPATH SOC-8",
+      "acilim": "World Professional Association for Transgender Health — Standards of Care 8"
+    },
+    {
+      "kisaltma": "UNCRC",
+      "acilim": "UN Convention on the Rights of the Child"
+    },
+    {
+      "kisaltma": "ÇKK",
+      "acilim": "Çocuk Koruma Kanunu (Türkiye)"
+    }
+  ],
+  "kaynakca": [
+    "American Academy of Pediatrics. (2023). Social media and youth mental health: Policy statement. Pediatrics, 152(5), e2023063862.",
+    "American Academy of Pediatrics. (2019, updated 2024). Clinical practice guideline for the diagnosis, evaluation, and treatment of ADHD in children and adolescents. Pediatrics.",
+    "American Academy of Pediatrics. (2021). Identification and management of eating disorders in children and adolescents. Pediatrics, 147(1), e2020040279.",
+    "American Psychiatric Association. (2022). Diagnostic and Statistical Manual of Mental Disorders, 5th edition, Text Revision (DSM-5-TR). APA Publishing.",
+    "American Psychological Association. (2024). Guidance on generative AI in psychological practice. APA.",
+    "American Medical Association. (2024). Principles for augmented intelligence development, deployment, and use. AMA.",
+    "Birmaher, B., Khetarpal, S., Brent, D., et al. (1997). The Screen for Child Anxiety Related Emotional Disorders (SCARED). J Am Acad Child Adolesc Psychiatry, 36(4), 545–553.",
+    "Cohen, J. A., Mannarino, A. P., & Deblinger, E. (2017). Treating Trauma and Traumatic Grief in Children and Adolescents (2nd ed.). Guilford.",
+    "Correll, C. U., et al. (2020). Monitoring cardiometabolic risk in youth on antipsychotics. World Psychiatry, 19(2), 221–222.",
+    "European Parliament and Council. (2024). Regulation (EU) 2024/1689 on artificial intelligence (AI Act). Official Journal of the EU.",
+    "Food and Drug Administration. (2024). Lifecycle management considerations for AI-enabled device software functions: Draft guidance. US FDA.",
+    "International Committee of Medical Journal Editors. (2024). Recommendations for the conduct, reporting, editing, and publication of scholarly work in medical journals.",
+    "Ji, Z., et al. (2023). Survey of hallucination in natural language generation. ACM Computing Surveys, 55(12), 1–38.",
+    "Lebowitz, E. R., et al. (2020). Parent-based treatment as efficacious as CBT for childhood anxiety: SPACE. J Am Acad Child Adolesc Psychiatry, 59(3), 362–372.",
+    "Lord, C., et al. (2022). The Lancet Commission on the future of care and clinical research in autism. The Lancet, 399(10321), 271–334.",
+    "Miller, W. R., & Rollnick, S. (2013). Motivational Interviewing (3rd ed.). Guilford.",
+    "National Institute for Health and Care Excellence. (2019, updated 2024). ADHD: Diagnosis and management. NICE guideline NG87.",
+    "National Institute for Health and Care Excellence. (2019, updated 2024). Depression in children and young people: Identification and management. NICE guideline NG134.",
+    "National Institute for Health and Care Excellence. (2022). Self-harm: Assessment, management and preventing recurrence. NICE guideline NG225.",
+    "Omiye, J. A., et al. (2023). Large language models propagate race-based medicine. npj Digital Medicine, 6, 195.",
+    "Page, M. J., et al. (2021). The PRISMA 2020 statement. BMJ, 372, n71.",
+    "Pal, A., et al. (2023). Med-HALT: Medical domain hallucination test for large language models.",
+    "Posner, K., et al. (2011). The Columbia-Suicide Severity Rating Scale (C-SSRS). Am J Psychiatry, 168(12), 1266–1277.",
+    "Stanley, B., & Brown, G. K. (2012). Safety Planning Intervention: A brief intervention to mitigate suicide risk. Cog Behav Pract, 19(2), 256–264.",
+    "Stone, D. M., et al. (2020). Vital signs: Suicide rising across the US. CDC MMWR, 69(24), 746–750.",
+    "Thirunavukarasu, A. J., et al. (2023). Large language models in medicine. Nature Medicine, 29(8), 1930–1940.",
+    "US Surgeon General. (2023). Social media and youth mental health: The US Surgeon General's advisory. HHS.",
+    "World Health Organization. (2022). International Classification of Diseases, 11th Revision — Mental, Behavioural and Neurodevelopmental Disorders.",
+    "World Health Organization. (2024). Ethics and governance of AI for health: Guidance on large multi-modal models. WHO.",
+    "World Professional Association for Transgender Health. (2022). Standards of Care for the Health of Transgender and Gender Diverse People, Version 8 (SOC-8). IJT.",
+    "Türkiye Cumhuriyeti Kişisel Verileri Koruma Kurumu. (2023). Çocuk verileri rehberi.",
+    "Türkiye Cumhuriyeti Sağlık Bakanlığı. (2022). Uzaktan Sağlık Hizmetlerinin Sunumu Hakkında Yönetmelik. Resmî Gazete.",
+    "Türkiye Cumhuriyeti. (2005, revize 2024). 5395 sayılı Çocuk Koruma Kanunu.",
+    "Chen, B., Jiao, Z., Shen, T., Fan, R., Chen, Y., & Xu, Z. (2023). Early antidepressant treatment response prediction in major depression using clinical and TPH2 DNA methylation features based on machine learning approaches. BMC Psychiatry, 23(1), 299. doi:10.1186/s12888-023-04791-z",
+    "Rony, M.K.K., Das, D.C., Khatun, M.T., Ferdousi, S., Akter, M.R., Khatun, M.A., Begum, M.H., Khalil, M.I., Parvin, M.R., Alrazeeni, D.M., & Akter, F. (2025). Artificial intelligence in psychiatry: A systematic review and meta-analysis of diagnostic and therapeutic efficacy. DIGITAL HEALTH, 11, 1–19. doi:10.1177/20552076251330528",
+    "Anthropic. (2025). Building effective agents — Multi-Agent Research System. (Engineering blog).",
+    "OpenAI. (2024). Agents SDK and Tools API documentation.",
+    "OWASP. (2024). Top 10 for Large Language Model Applications, version 1.1."
+  ],
+  "raporlama_kilavuzlari": [
+    {
+      "ad": "TRIPOD+AI",
+      "kaynak": "Collins et al. (2024) — The BMJ",
+      "acilim": "Transparent Reporting of a multivariable prediction model for Individual Prognosis Or Diagnosis + AI",
+      "kapsam": "Makine öğrenmesi veya regresyon kullanan tüm klinik öngörü modellerinin raporlanması için 27 maddelik kontrol listesi.",
+      "odak": "Veri kaynağı, ön işleme, algoritmik şeffaflık, dış doğrulama (validasyon), önyargı (bias) ve adalet (fairness) raporlaması."
+    },
+    {
+      "ad": "DECIDE-AI",
+      "kaynak": "Vasey et al. (2022) — Nature Medicine",
+      "acilim": "Developmental and Exploratory Clinical Investigations of DEcision support systems driven by AI",
+      "kapsam": "Yapay zekâ tabanlı karar destek sistemlerinin (DSS) klinik ortamdaki ilk aşama, küçük ölçekli klinik testleri için rehber.",
+      "odak": "İnsan-döngüde (HITL) entegrasyonu, insan faktörleri ve kullanılabilirlik analizi, erken dönem klinik güvenlik izlemi ve iş akışı uyumu."
+    },
+    {
+      "ad": "ICMJE 2024 AI Beyanı",
+      "kaynak": "ICMJE Recommendations (2024)",
+      "acilim": "International Committee of Medical Journal Editors — AI Disclosure",
+      "kapsam": "Bilimsel makale, derleme ve sunumlarda üretken yapay zekâ kullanımının şeffaf beyanı.",
+      "odak": "AI yazar olamaz; kullanılan araç + sürüm + tarih + kullanım amacı beyan edilir; tüm bilimsel sorumluluk insan yazarlardadır."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+name: Doğrulama ve Derleme Kontrolü
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu al
+        uses: actions/checkout@v4
+
+      - name: Python kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Derleme ve veri bütünlüğü testlerini çalıştır
+        run: |
+          python3 tools/olustur.py
+          python3 -m unittest discover -s tests -v
+          git diff --exit-code veri.js index.html

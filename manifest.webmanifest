@@ -1,0 +1,28 @@
+{
+  "name": "Çocuk ve Ergen Psikiyatrisi için Yapay Zekâ Prompt Rehberi",
+  "short_name": "ÇRS AI Prompt",
+  "description": "Çocuk ve ergen psikiyatrisi için 149 yapılandırılmış XML prompt, güvenlik çıpaları, HITL akışı ve DSM-5-TR/ICD-11 rehberi.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f5",
+  "theme_color": "#0d6b6e",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
