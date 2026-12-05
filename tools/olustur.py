@@ -14,7 +14,7 @@ from pathlib import Path
 
 KOK = Path(__file__).resolve().parent.parent
 DATA_DIR = KOK / "data"
-SURUM = "3"
+SURUM = "4"
 URL = "https://hypothermia15.github.io/crs-ai-prompt-rehberi/"
 REPO_URL = "https://github.com/hypothermia15/crs-ai-prompt-rehberi"
 
