@@ -86,6 +86,7 @@ def main() -> None:
     <div class="ust-bar">
       <p class="etiket">Akademik &amp; Klinik Kaynak · CC BY-NC-SA 4.0</p>
       <div class="ust-eylem">
+        <a href="https://miracbarisusta.com/rehberler/" class="tema-btn" style="text-decoration:none" title="Tüm rehberlere dön">← Rehberler</a>
         <button type="button" class="tema-btn" id="yaziBtn" title="Yazı boyutunu değiştir (Normal / Büyük / Çok Büyük)" aria-label="Yazı boyutu: Normal">Aa</button>
         <button type="button" class="tema-btn" id="temaBtn" title="Okuma temasını değiştir (Açık / Sepya / Koyu)" aria-label="Okuma teması">☀ Açık</button>
         <a class="tema-btn" href="{REPO_URL}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">GitHub</a>
