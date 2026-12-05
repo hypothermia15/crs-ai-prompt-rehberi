@@ -99,6 +99,10 @@
   }
 
   // Tarayıcı içi yerel KVKK / kimliklendirici veri dedektörü (hiçbir veri dışarı gönderilmez)
+  const OKUL_DESEN = /\b[A-ZÇĞİÖŞÜ][a-zçğıöşü]+(?:\s+[A-ZÇĞİÖŞÜ][a-zçğıöşü]+){0,2}\s+(?:İlkokulu|Ortaokulu|Anadolu\s+Lisesi|Fen\s+Lisesi|Meslek\s+Lisesi|Lisesi|Koleji)\b/g;
+  const KURUM_DESEN = /\b[A-ZÇĞİÖŞÜ][a-zçğıöşü]+(?:\s+[A-ZÇĞİÖŞÜ][a-zçğıöşü]+){0,2}\s+(?:Eğitim\s+ve\s+Araştırma\s+Hastanesi|Şehir\s+Hastanesi|Devlet\s+Hastanesi|Üniversitesi\s+(?:Tıp\s+Fakültesi\s+)?Hastanesi)\b/g;
+  const ETIKET_DESEN = /\b(t\.?c\.?\s*(?:kimlik|no)|dosya\s*no|protokol\s*no|doğum\s*tarihi|anne\s*adı|baba\s*adı|(?:hasta|öğrenci|çocuk|danışan)\s*adı(?:\s*soyadı)?|ad\s*soyad)\s*[:=]/i;
+
   function piiTara(metin) {
     if (!metin) return [];
     const bulgular = [];
@@ -111,11 +115,19 @@
     if (/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.test(metin)) {
       bulgular.push("E-posta adresi");
     }
-    if (/\b(t\.?c\.?\s*(?:kimlik|no)|dosya\s*no|protokol\s*no|doğum\s*tarihi|anne\s*adı|baba\s*adı)\s*[:=]/i.test(metin)) {
-      bulgular.push("Açık kimlik alanı etiketi (T.C./Dosya No/Doğum Tarihi vb.)");
+    if (ETIKET_DESEN.test(metin)) {
+      bulgular.push("Açık kimlik alanı etiketi (Ad Soyad/T.C./Dosya No/Doğum Tarihi vb.)");
     }
     if (/\b\d{1,2}[./-]\d{1,2}[./-](?:19|20)\d{2}\b/.test(metin)) {
       bulgular.push("Tam takvim tarihi (yaş aralığı kullanmanız önerilir)");
+    }
+    OKUL_DESEN.lastIndex = 0;
+    if (OKUL_DESEN.test(metin)) {
+      bulgular.push("Açık okul adı (genel okul düzeyi kullanmanız önerilir)");
+    }
+    KURUM_DESEN.lastIndex = 0;
+    if (KURUM_DESEN.test(metin)) {
+      bulgular.push("Açık hastane/kurum adı");
     }
     return bulgular;
   }
@@ -128,7 +140,26 @@
       .replace(/(?:\+?90\s?|0)?5\d{2}[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}/g, "[TELEFON GİZLENDİ]")
       .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, "[E-POSTA GİZLENDİ]")
       .replace(/\b\d{1,2}[./-]\d{1,2}[./-](?:19|20)\d{2}\b/g, "[YAŞ ARALIĞI GİRİN]")
-      .replace(/\b(t\.?c\.?\s*(?:kimlik|no)|dosya\s*no|protokol\s*no|doğum\s*tarihi|anne\s*adı|baba\s*adı)\s*[:=]\s*[^\n,;]+/gi, "$1: [GİZLENDİ]");
+      .replace(/\b(t\.?c\.?\s*(?:kimlik|no)|dosya\s*no|protokol\s*no|doğum\s*tarihi|anne\s*adı|baba\s*adı|(?:hasta|öğrenci|çocuk|danışan)\s*adı(?:\s*soyadı)?|ad\s*soyad)\s*[:=]\s*[^\n,;]+/gi, "$1: [GİZLENDİ]")
+      .replace(OKUL_DESEN, "[OKUL ADI GİZLENDİ]")
+      .replace(KURUM_DESEN, "[KURUM ADI GİZLENDİ]");
+  }
+
+  function promptCrsPano(p) {
+    const t = normTR([p.section_title, p.title, (p.tags || []).join(" ")].join(" "));
+    if (/dehb|dikkat eksikligi|stimulan|metilfenidat|atomoksetin/.test(t)) return { hash: "#pano/dehb-1", etiket: "DEHB Panoları" };
+    if (/otizm|osb|sosyal iletisim|erken mudahale/.test(t)) return { hash: "#pano/osb-1", etiket: "OSB Panoları" };
+    if (/anksiyete|kaygi|okb|obsesif|fobi|panik|selektif mutizm/.test(t)) return { hash: "#pano/kaygi-1", etiket: "Anksiyete & OKB Panoları" };
+    if (/depresyon|intihar|ozkiyim|kendine zarar|duygudurum/.test(t)) return { hash: "#pano/dep-1", etiket: "Depresyon & İntihar Panoları" };
+    if (/bipolar|mani|lityum/.test(t)) return { hash: "#pano/bp-1", etiket: "Bipolar Panoları" };
+    if (/psikoz|sizofreni|katatoni/.test(t)) return { hash: "#pano/psikoz-1", etiket: "Psikoz Panoları" };
+    if (/travma|tssb|istismar|ihmal|yas\b/.test(t)) return { hash: "#pano/travma-1", etiket: "Travma & TSSB Panoları" };
+    if (/yeme|anoreksiya|bulimiya|arfid/.test(t)) return { hash: "#pano/yeme-1", etiket: "Yeme Bozuklukları Panoları" };
+    if (/davranim|kogb|karsi olma|agresyon|zorbalik/.test(t)) return { hash: "#pano/davranim-1", etiket: "Davranım & KOGB Panoları" };
+    if (/tik|tourette|madde|bagimlilik|ekran/.test(t)) return { hash: "#pano/tik_bagim-1", etiket: "Tik & Bağımlılık Panoları" };
+    if (/uyku|konsultasyon|liyazon|deliryum|perioperatif/.test(t)) return { hash: "#pano/kl_uyku-1", etiket: "K-L & Uyku Panoları" };
+    if (/etik|adli|kvkk|onam|gizlilik|rapor/.test(t)) return { hash: "#pano/etik_adli-1", etiket: "Etik & Adli ÇRS Panoları" };
+    return { hash: "#panolar", etiket: "12 ÇRS Modülü" };
   }
 
   function xmlMetrik(xmlStr) {
@@ -681,6 +712,13 @@
 
       <div class="dogrulama-kutu">
         <strong>Klinisyen Doğrulama (HITL Adım 4):</strong> ${esc(p.clinician_verification)}
+      </div>
+
+      <div class="crs-eko-serit" aria-label="HITL doğrulama için ilgili ÇRS araçları">
+        <span class="crs-eko-baslik">HITL Doğrulama &amp; Kaynak Köprüleri:</span>
+        <a class="crs-eko-bag" href="https://hypothermia15.github.io/crs-soru-bankasi/${promptCrsPano(p).hash}" target="_blank" rel="noopener">🧠 ÇRS Soru Bankası (${esc(promptCrsPano(p).etiket)}) ↗</a>
+        <a class="crs-eko-bag" href="https://hypothermia15.github.io/psikofarmarehber/" target="_blank" rel="noopener">💊 Psikofarmakoloji Rehberi ↗</a>
+        <a class="crs-eko-bag" href="https://hypothermia15.github.io/olcek-puanlama/" target="_blank" rel="noopener">📊 Ölçek Puanlama (51 Ölçek) ↗</a>
       </div>
 
       <details class="onizleme-detay">

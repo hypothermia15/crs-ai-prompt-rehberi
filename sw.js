@@ -1,10 +1,10 @@
-const ONBELLEK = "crs-ai-prompt-rehberi-v3";
+const ONBELLEK = "crs-ai-prompt-rehberi-v4";
 const DOSYALAR = [
   "./",
   "./index.html",
-  "./styles.css?v=3",
-  "./veri.js?v=3",
-  "./app.js?v=3",
+  "./styles.css?v=4",
+  "./veri.js?v=4",
+  "./app.js?v=4",
   "./assets/img/kapak-levha.jpg",
   "./favicon.svg",
   "./manifest.webmanifest",
@@ -26,21 +26,25 @@ self.addEventListener("activate", (e) => {
   );
 });
 
+// Ağ öncelikli (network-first): çevrimiçiyken güncel güvenlik ve prompt içeriğini sunar,
+// çevrimdışıyken önbellekten yanıt verir.
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
+  const url = new URL(e.request.url);
+  if (url.origin !== self.location.origin) return;
   e.respondWith(
-    caches.match(e.request).then(
-      (cached) =>
-        cached ||
-        fetch(e.request)
-          .then((resp) => {
-            if (resp && resp.ok && e.request.url.startsWith(self.location.origin)) {
-              const copy = resp.clone();
-              caches.open(ONBELLEK).then((c) => c.put(e.request, copy));
-            }
-            return resp;
-          })
-          .catch(() => caches.match("./index.html"))
-    )
+    fetch(e.request)
+      .then((resp) => {
+        if (resp && resp.ok) {
+          const copy = resp.clone();
+          caches.open(ONBELLEK).then((c) => c.put(e.request, copy));
+        }
+        return resp;
+      })
+      .catch(() =>
+        caches.match(e.request, { ignoreSearch: true }).then(
+          (cached) => cached || (e.request.mode === "navigate" ? caches.match("./index.html") : undefined)
+        )
+      )
   );
 });

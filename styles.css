@@ -1514,6 +1514,43 @@ tr:last-child td {
   }
 }
 
+.crs-eko-serit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--yuzey-alt);
+  border: 1px solid var(--cizgi);
+}
+
+.crs-eko-baslik {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--soluk);
+}
+
+.crs-eko-bag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ana);
+  background: var(--yuzey);
+  border: 1px solid var(--cizgi);
+  border-radius: 999px;
+  padding: 4px 11px;
+  text-decoration: none;
+}
+
+.crs-eko-bag:hover {
+  border-color: var(--ana);
+  text-decoration: underline;
+}
+
 @media print {
   :root,
   :root[data-tema="koyu"],
@@ -1533,6 +1570,7 @@ tr:last-child td {
   .kapak-levha,
   .filtre-kutu,
   .eylem-bar,
+  .crs-eko-serit,
   .mini-btn,
   .bildirim,
   .yukari-btn {
