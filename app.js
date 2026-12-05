@@ -120,6 +120,25 @@
     return bulgular;
   }
 
+  // Tarayıcı içi yerel KVKK otomatik anonimleştirici (sıfır veri aktarımı)
+  function piiAnonimlestir(metin) {
+    if (!metin) return "";
+    return String(metin)
+      .replace(/(^|\D)[1-9]\d{10}(?=\D|$)/g, "$1[T.C. GİZLENDİ]")
+      .replace(/(?:\+?90\s?|0)?5\d{2}[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}/g, "[TELEFON GİZLENDİ]")
+      .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, "[E-POSTA GİZLENDİ]")
+      .replace(/\b\d{1,2}[./-]\d{1,2}[./-](?:19|20)\d{2}\b/g, "[YAŞ ARALIĞI GİRİN]")
+      .replace(/\b(t\.?c\.?\s*(?:kimlik|no)|dosya\s*no|protokol\s*no|doğum\s*tarihi|anne\s*adı|baba\s*adı)\s*[:=]\s*[^\n,;]+/gi, "$1: [GİZLENDİ]");
+  }
+
+  function xmlMetrik(xmlStr) {
+    const temiz = String(xmlStr || "").trim();
+    const kelime = temiz ? temiz.split(/\s+/).length : 0;
+    const token = Math.max(1, Math.round(temiz.length / 3.8));
+    const blok = (temiz.match(/<\/[a-z]+>/g) || []).length;
+    return { kelime, token, blok };
+  }
+
   let toastTimer = null;
   function bildir(mesaj) {
     const el = document.getElementById("bildirim");
@@ -396,6 +415,21 @@
           <button type="button" class="harf-btn" data-bolum="" aria-pressed="${state.bolum === ""}" title="Tüm bölümler">A–Z</button>
           ${harfButonlari}
         </div>
+        <details class="harita-detay">
+          <summary>🗺 Görsel 25-Bölüm (A–Z) Yoğunluk &amp; Klinik Risk Haritası (${PROMPTS.length} prompt)</summary>
+          <div class="bolum-harita-grid" role="group" aria-label="Görsel bölüm yoğunluk haritası">
+            ${SECTIONS.map((s) => {
+              const maks = Math.max(1, ...SECTIONS.map((x) => x.prompt_count));
+              const yuz = Math.round((s.prompt_count / maks) * 100);
+              const cls = ["bh-kart", s.high_risk ? "risk" : "", s.prompt_count === 0 ? "bos" : ""].filter(Boolean).join(" ");
+              return `<button type="button" class="${cls}" data-bolum="${s.code}" aria-pressed="${state.bolum === s.code}">
+                <span class="bh-ust"><span class="bh-kod">${s.code}${s.high_risk ? " ⚠" : ""}</span><span class="bh-say">${s.prompt_count}</span></span>
+                <span class="bh-ad">${esc(s.title)}</span>
+                <span class="bh-bar"><i style="width:${yuz}%"></i></span>
+              </button>`;
+            }).join("")}
+          </div>
+        </details>
       </section>
       <div class="kutuphane-grid">
         <div class="liste-sutun" id="listeSutun" aria-label="Prompt listesi"></div>
@@ -598,7 +632,7 @@
           <div id="studyoPiiKutu" class="pii-uyari" ${pii.length ? "" : "hidden"}>
             ${
               pii.length
-                ? `⚠ KVKK Uyarısı (yerel tarama): Girdide kimliklendirici olabilecek desen saptandı (${esc(pii.join(", "))}). Yapay zekâya yapıştırmadan önce anonimleştirin!`
+                ? `<div class="pii-satir"><span>⚠ KVKK Uyarısı (yerel tarama): ${esc(pii.join(", "))}. Yapay zekâya yapıştırmadan önce anonimleştirin!</span><button type="button" class="pii-temizle-btn" id="studyoAnonimBtn">✨ Yerel Anonimleştir</button></div>`
                 : ""
             }
           </div>
@@ -637,6 +671,8 @@
         </div>
       </div>
 
+      <div class="token-serit" id="xmlMetrikSerit"></div>
+
       <div class="eylem-bar">
         <button type="button" class="btn-ana" id="xmlKopyalaBtn">XML Promptu Kopyala</button>
         <button type="button" class="btn-ikinci" id="mdKopyalaBtn">Markdown Kopyala</button>
@@ -654,22 +690,38 @@
     `;
 
     const guncelleOnizleme = () => {
+      const xmlOut = uretPromptXML(p, state.girdiMetni);
       const pre = document.getElementById("xmlOnizleme");
-      if (pre) pre.textContent = uretPromptXML(p, state.girdiMetni);
+      if (pre) pre.textContent = xmlOut;
+      const mEl = document.getElementById("xmlMetrikSerit");
+      if (mEl) {
+        const m = xmlMetrik(xmlOut);
+        mEl.innerHTML = `<span class="rozet">~${m.kelime} kelime</span><span class="rozet">~${m.token} token</span><span class="rozet">${m.blok} XML bloğu</span><span class="rozet ok">🔒 &lt;safety&gt; kilitli</span>`;
+      }
       const uyariEl = document.getElementById("studyoPiiKutu");
       const bulgu = piiTara(state.girdiMetni);
       if (uyariEl) {
         if (bulgu.length) {
           uyariEl.hidden = false;
-          uyariEl.textContent = `⚠ KVKK Uyarısı (yerel tarama): Girdide kimliklendirici olabilecek desen saptandı (${bulgu.join(", ")}). Yapay zekâya yapıştırmadan önce anonimleştirin!`;
+          uyariEl.innerHTML = `<div class="pii-satir"><span>⚠ KVKK Uyarısı (yerel tarama): ${esc(bulgu.join(", "))}. Yapay zekâya yapıştırmadan önce anonimleştirin!</span><button type="button" class="pii-temizle-btn" id="studyoAnonimBtn">✨ Yerel Anonimleştir</button></div>`;
+          const ab = document.getElementById("studyoAnonimBtn");
+          if (ab) {
+            ab.onclick = () => {
+              state.girdiMetni = piiAnonimlestir(state.girdiMetni);
+              ta.value = state.girdiMetni;
+              guncelleOnizleme();
+              bildir("Kimliklendirici desenler yerel olarak maskelendi.");
+            };
+          }
         } else {
           uyariEl.hidden = true;
-          uyariEl.textContent = "";
+          uyariEl.innerHTML = "";
         }
       }
     };
 
     const ta = studyoKap.querySelector("#studyoInput");
+    guncelleOnizleme();
     ta.addEventListener("input", (e) => {
       state.girdiMetni = e.target.value;
       guncelleOnizleme();
@@ -919,9 +971,20 @@
       if (uy) {
         if (pii.length) {
           uy.hidden = false;
-          uy.textContent = `⚠ KVKK Uyarısı (yerel tarama): ${pii.join(", ")}. Göndermeden önce anonimleştirin!`;
+          uy.innerHTML = `<div class="pii-satir"><span>⚠ KVKK Uyarısı (yerel tarama): ${esc(pii.join(", "))}. Göndermeden önce anonimleştirin!</span><button type="button" class="pii-temizle-btn" id="bAnonimBtn">✨ Yerel Anonimleştir</button></div>`;
+          const ba = document.getElementById("bAnonimBtn");
+          if (ba) {
+            ba.onclick = () => {
+              b.input = piiAnonimlestir(b.input);
+              const bi = kap.querySelector("#b_input");
+              if (bi) bi.value = b.input;
+              guncelleB();
+              bildir("Girdi tarayıcıda anonimleştirildi.");
+            };
+          }
         } else {
           uy.hidden = true;
+          uy.innerHTML = "";
         }
       }
     };
@@ -1003,18 +1066,32 @@
       <section class="kutu">
         <h2>Katmanlı Sorumluluk Reddi (3 Güvenlik Katmanı)</h2>
         <p class="kucuk">Klinikte yapay zekâ kullanım sınırları üç iç içe katmandan oluşur; prompt uyarlanırken hiçbir katman atlanamaz.</p>
-        <div class="kart-grid-3">
-          ${(ekler.sorumluluk_katmanlari || [])
-            .map(
-              (k, idx) => `
-            <div class="alt-kart ${idx === 2 ? "kirmizi" : idx === 1 ? "amber" : "teal"}">
-              <span class="rozet ${idx === 2 ? "risk" : "ana"}">Katman ${esc(k.katman)}</span>
-              <h3 style="margin-top:8px;">${esc(k.duzey)}</h3>
-              <p class="kucuk" style="color:var(--yazi);margin:6px 0 0;">${esc(k.icerik)}</p>
-            </div>
-          `
-            )
-            .join("")}
+        <div class="svg-mimari-grid">
+          <div class="svg-cerceve">
+            <svg viewBox="0 0 380 210" role="img" aria-label="Üç katmanlı iç içe klinik güvenlik mimarisi diyagramı">
+              <rect x="10" y="10" width="360" height="190" rx="18" fill="var(--ana-z)" stroke="var(--ana)" stroke-width="2"/>
+              <text x="26" y="34" font-size="11.5" font-weight="800" fill="var(--ana)">KATMAN I · GENEL KLİNİK SORUMLULUK REDDİ</text>
+              <rect x="30" y="48" width="320" height="138" rx="14" fill="var(--dikkat-z)" stroke="var(--dikkat)" stroke-width="2"/>
+              <text x="46" y="72" font-size="11.5" font-weight="800" fill="var(--dikkat)">KATMAN II · BÖLÜM DÜZEYİ RİSK UYARILARI (K·M·P·R)</text>
+              <rect x="52" y="88" width="276" height="82" rx="12" fill="var(--hata-z)" stroke="var(--hata)" stroke-width="2.2"/>
+              <text x="190" y="118" text-anchor="middle" font-size="12" font-weight="800" fill="var(--hata)">🔒 KATMAN III · KİLİTLİ &lt;safety&gt; ÇIPASI</text>
+              <text x="190" y="138" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--yazi)">149 / 149 promptta zorunlu · silinemez</text>
+              <text x="190" y="155" text-anchor="middle" font-size="10" fill="var(--soluk)">İntihar · İstismar · Öz-zarar → CLINICIAN ESCALATION</text>
+            </svg>
+          </div>
+          <div style="display:grid;gap:10px;">
+            ${(ekler.sorumluluk_katmanlari || [])
+              .map(
+                (k, idx) => `
+              <div class="alt-kart ${idx === 2 ? "kirmizi" : idx === 1 ? "amber" : "teal"}">
+                <span class="rozet ${idx === 2 ? "risk" : "ana"}">Katman ${esc(k.katman)}</span>
+                <h3 style="margin-top:6px;">${esc(k.duzey)}</h3>
+                <p class="kucuk" style="color:var(--yazi);margin:4px 0 0;">${esc(k.icerik)}</p>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
         </div>
       </section>
 
@@ -1072,7 +1149,17 @@
       </section>
 
       <section class="kutu">
-        <h2>İnsan-Döngüde İş Akışı (HITL — 7 Basamak)</h2>
+        <h2>İnsan-Döngüde İş Akışı (HITL — 7 Basamak Etkileşimli Akış)</h2>
+        <p class="kucuk">Bir basamağa tıklayarak o aşamadaki klinisyen sorumluluğunu inceleyin; aşağıdaki tam tabloda tüm döngü yer alır.</p>
+        <div class="hitl-stepper" id="hitlStepper" role="group" aria-label="7 basamaklı HITL seçici">
+          ${(ekler.hitl_adimlari || [])
+            .map(
+              (h, idx) =>
+                `<button type="button" class="hitl-step-btn" data-hstep="${idx}" aria-pressed="${idx === 0}">${esc(h.adim)}. ${esc(h.asama)}</button>`
+            )
+            .join("")}
+        </div>
+        <div class="alt-kart teal" id="hitlAktifKart" style="margin-bottom:14px;"></div>
         <div class="tablo-sarma">
           <table>
             <thead><tr><th>Adım</th><th>Aşama</th><th>Klinisyenin Sorumluluğu</th></tr></thead>
@@ -1146,6 +1233,21 @@
       renderGuvenlik(kap);
       bildir("Kontrol listesi sıfırlandı.");
     });
+
+    const hitlAdimlar = ekler.hitl_adimlari || [];
+    const hitlKart = kap.querySelector("#hitlAktifKart");
+    const hitlGoster = (idx) => {
+      const h = hitlAdimlar[idx];
+      if (!h || !hitlKart) return;
+      hitlKart.innerHTML = `<span class="rozet ana">HITL Adım ${esc(h.adim)} / ${hitlAdimlar.length}</span><h3 style="margin-top:6px;">${esc(h.asama)}</h3><p style="margin:6px 0 0;font-size:0.92rem;">${esc(h.sorumluluk)}</p>`;
+      kap.querySelectorAll("[data-hstep]").forEach((b) =>
+        b.setAttribute("aria-pressed", String(Number(b.getAttribute("data-hstep")) === idx))
+      );
+    };
+    hitlGoster(0);
+    kap.querySelectorAll("[data-hstep]").forEach((b) =>
+      b.addEventListener("click", () => hitlGoster(Number(b.getAttribute("data-hstep"))))
+    );
 
     const dsmIn = kap.querySelector("#dsmAraInput");
     dsmIn.addEventListener("input", (e) => {
