@@ -31,12 +31,14 @@
       } catch (_) {}
     })();
   </script>
+  <meta name="robots" content="index, follow, noai, noimageai">
+  <meta name="tdm-reservation" content="1">
 </head>
 <body>
   <div class="okuma-cizgi" id="okumaCizgi" aria-hidden="true"></div>
   <header class="ust">
     <div class="ust-bar">
-      <p class="etiket">Akademik &amp; Klinik Kaynak · CC BY-NC-SA 4.0</p>
+      <p class="etiket">Akademik &amp; Klinik Kaynak · Tüm Hakları Saklıdır</p>
       <div class="ust-eylem">
         <a href="https://miracbarisusta.com/rehberler/" class="tema-btn" style="text-decoration:none" title="Tüm rehberlere dön">← Rehberler</a>
         <button type="button" class="tema-btn" id="yaziBtn" title="Yazı boyutunu değiştir (Normal / Büyük / Çok Büyük)" aria-label="Yazı boyutu: Normal">Aa</button>
@@ -72,16 +74,14 @@
       <button type="button" role="tab" data-tab="olusturucu" aria-selected="false">Prompt Oluşturucu &amp; Ek B</button>
       <button type="button" role="tab" data-tab="guvenlik" aria-selected="false">Güvenlik, HITL &amp; DSM/ICD</button>
       <button type="button" role="tab" data-tab="akademik" aria-selected="false">Akademik, Vinyetler &amp; Politika</button>
-      <button type="button" role="tab" data-tab="sozluk" aria-selected="false">Sözlük, Kaynakça &amp; Veri</button>
+      <button type="button" role="tab" data-tab="sozluk" aria-selected="false">Sözlük, Kaynakça &amp; Telif</button>
     </nav>
   </header>
 
   <main id="govde" class="govde" tabindex="-1">
     <noscript>
       <div class="uyari kritik">
-        Bu etkileşimli kütüphane JavaScript gerektirir. Tüm 149 prompta doğrudan
-        <a href="data/prompts.json">data/prompts.json</a> ve <a href="data/prompts.yaml">data/prompts.yaml</a>
-        dosyalarından da erişebilirsiniz.
+        Bu etkileşimli klinik prompt kütüphanesini görüntülemek için tarayıcınızda JavaScript'i etkinleştirin.
       </div>
     </noscript>
   </main>
@@ -95,7 +95,7 @@
       <em>Çocuk ve Ergen Psikiyatrisi için Yapay Zekâ Prompt Rehberi</em>.
       <a href="https://github.com/hypothermia15/crs-ai-prompt-rehberi" target="_blank" rel="noopener noreferrer">GitHub deposu</a> ·
       <a href="CITATION.cff">CITATION.cff</a> ·
-      <a href="LICENSE">CC BY-NC-SA 4.0</a>
+      <a href="LICENSE">Tüm Hakları Saklıdır</a>
     </p>
     <p>
       Yalnızca eğitim ve klinik muhakemeyi yapılandırma amaçlıdır; tanı, ilaç dozu veya acil risk değerlendirmesi yerine geçmez.
@@ -103,7 +103,8 @@
     </p>
   </footer>
 
-  <script src="veri.js?v=4"></script>
-  <script src="app.js?v=4"></script>
-</body>
+  <script src="veri.js?v=5"></script>
+  <script src="app.js?v=5"></script>
+<  <script src="telif-koruma.js" data-telif-mod="tam" data-telif-sahip="Doç. Dr. Tuba Mutluer &amp; Doç. Dr. Miraç Barış Usta" defer></script>
+/body>
 </html>

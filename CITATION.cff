@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 type: software
-message: "Bu etkileşimli rehberi veya yapılandırılmış prompt kataloğunu kullanırsanız lütfen aşağıdaki gibi atıf yapın."
+message: "Bu etkileşimli rehberi akademik çalışmalarda veya klinik eğitimde kullanırsanız lütfen aşağıdaki gibi atıf yapın. Tüm hakları saklıdır."
 title: "Çocuk ve Ergen Psikiyatrisi için Yapay Zekâ Prompt Rehberi"
 authors:
   - family-names: "Mutluer"
@@ -10,11 +10,10 @@ authors:
     given-names: "Miraç Barış"
     affiliation: "Ondokuz Mayıs University, Faculty of Medicine, Department of Child and Adolescent Psychiatry"
     orcid: "https://orcid.org/0000-0002-1573-3165"
-date-released: 2026-12-04
-license: CC-BY-NC-SA-4.0
+date-released: 2026-12-06
 url: "https://hypothermia15.github.io/crs-ai-prompt-rehberi/"
 repository-code: "https://github.com/hypothermia15/crs-ai-prompt-rehberi"
-abstract: "Çocuk ve ergen psikiyatrisi akademisyenleri ve klinisyenleri için 149 yapılandırılmış XML prompt (146 kitap promptu + 3 geliştirilmiş ek modül), 25 tematik bölüm (A–Z), katmanlı güvenlik çıpaları, insan-döngüde (HITL) doğrulama akışı, yerel KVKK taraması ve DSM-5-TR / ICD-11 karşılaştırma araçlarını içeren açık erişimli etkileşimli kütüphane ve makine-okunur veri kataloğu."
+abstract: "Çocuk ve ergen psikiyatrisi akademisyenleri ve klinisyenleri için 149 yapılandırılmış XML prompt, 25 tematik bölüm (A–Z), katmanlı güvenlik çıpaları, insan-döngüde (HITL) doğrulama akışı, yerel KVKK taraması ve DSM-5-TR / ICD-11 karşılaştırma araçlarını içeren çevrimiçi etkileşimli klinik prompt kütüphanesi."
 keywords:
   - child-psychiatry
   - adolescent-psychiatry

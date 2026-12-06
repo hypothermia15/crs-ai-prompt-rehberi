@@ -1,10 +1,10 @@
-const ONBELLEK = "crs-ai-prompt-rehberi-v4";
+const ONBELLEK = "crs-ai-prompt-rehberi-v5";
 const DOSYALAR = [
   "./",
   "./index.html",
   "./styles.css?v=4",
-  "./veri.js?v=4",
-  "./app.js?v=4",
+  "./veri.js?v=5",
+  "./app.js?v=5",
   "./assets/img/kapak-levha.jpg",
   "./favicon.svg",
   "./manifest.webmanifest",

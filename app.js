@@ -266,7 +266,7 @@
       "",
       `**Klinisyen doğrulama:** ${p.clinician_verification}`,
       "",
-      "*Kaynak: Mutluer, T. & Usta, M. B. (2026). Çocuk ve Ergen Psikiyatrisi için Yapay Zekâ Prompt Rehberi (CC BY-NC-SA 4.0).*",
+      "*Kaynak: Mutluer, T. & Usta, M. B. (2026). Çocuk ve Ergen Psikiyatrisi için Yapay Zekâ Prompt Rehberi (Tüm Hakları Saklıdır — https://hypothermia15.github.io/crs-ai-prompt-rehberi/).*",
     ]
       .filter(Boolean)
       .join("\n");
@@ -1532,14 +1532,8 @@
       </section>
 
       <section class="kutu">
-        <h2>Açık Veri Dosyaları (Makine-Okunur Katalog)</h2>
-        <p class="kucuk">Araştırma boru hatları, prompt değerlendirme kıyaslamaları veya kurumsal uyarlamalar için tüm ${PROMPTS.length} promptu yapılandırılmış biçimde indirebilirsiniz (CC BY-NC-SA 4.0).</p>
-        <div class="eylem-bar">
-          <a class="btn-ana" href="data/prompts.json" download style="text-decoration:none;">data/prompts.json</a>
-          <a class="btn-ikinci" href="data/prompts.yaml" download style="text-decoration:none;">data/prompts.yaml</a>
-          <a class="btn-ikinci" href="data/schema.json" download style="text-decoration:none;">data/schema.json</a>
-          <a class="btn-ikinci" href="data/rehber_ekler.json" download style="text-decoration:none;">data/rehber_ekler.json</a>
-        </div>
+        <h2>Telif Hakkı, Akademik Atıf ve Kullanım Koşulları</h2>
+        <p class="kucuk">© 2026 <strong>Doç. Dr. Tuba Mutluer</strong> &amp; <strong>Doç. Dr. Miraç Barış Usta</strong>. Tüm hakları saklıdır (<a href="LICENSE">LICENSE</a>). Klinisyenler ve akademisyenler tekil prompt şablonlarını bu arayüz üzerinden bireysel klinik muhakeme ve eğitim amacıyla kopyalayabilir; ancak ${PROMPTS.length} promptluk kataloğun toplu kopyalanması, başka sitelerde yeniden yayınlanması, otomatik botlarla kazınması ve yapay zekâ eğitiminde kullanılması yasaktır.</p>
       </section>
 
       <section class="kutu">

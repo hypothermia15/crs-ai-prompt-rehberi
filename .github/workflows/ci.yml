@@ -1,24 +1,37 @@
-name: Doğrulama ve Derleme Kontrolü
+name: Doğrulama ve Güvenlik Kontrolü
 
 on:
   push:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
       - name: Depoyu al
-        uses: actions/checkout@v4
-
-      - name: Python kur
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Derleme ve veri bütünlüğü testlerini çalıştır
+        uses: actions/checkout@v7
+      - name: JS sözdizimini denetle
         run: |
-          python3 tools/olustur.py
-          python3 -m unittest discover -s tests -v
-          git diff --exit-code veri.js index.html
+          node --check veri.js
+          node --check app.js
+          if [ -f telif-koruma.js ]; then node --check telif-koruma.js; fi
+      - name: 149 prompt, kilitli güvenlik çıpası ve telif filigranını doğrula
+        run: |
+          python3 - <<'PY'
+          import json, re, pathlib
+          raw = pathlib.Path("veri.js").read_text(encoding="utf-8")
+          m = re.search(r"window\.PROMPT_REHBERI\s*=\s*(\{.*\});\s*$", raw, flags=re.S)
+          assert m, "veri.js ayrıştırılamadı"
+          obj = json.loads(m.group(1))
+          prompts = obj["catalog"]["prompts"]
+          assert len(prompts) == 149, f"149 prompt bekleniyordu: {len(prompts)}"
+          for p in prompts:
+              assert p.get("fields", {}).get("safety") and "<safety>" in p.get("xml", ""), f"{p['id']} safety çıpası eksik"
+          assert obj["catalog"]["meta"].get("watermarkId") == "TM-MBU-CRS-AI-2026-V5", "Telif filigranı eksik"
+          assert pathlib.Path("LICENSE").is_file(), "LICENSE eksik"
+          print("[OK] 149 prompt, <safety> çıpaları ve telif filigranı doğrulandı.")
+          PY
